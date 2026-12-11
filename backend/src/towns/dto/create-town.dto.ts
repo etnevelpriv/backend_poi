@@ -1,9 +1,9 @@
-import { IsInt, IsLatitude, IsLongitude, IsString } from "class-validator";
+import { isInt, IsInt, IsLatitude, IsLongitude, IsNumber, IsPositive, IsString, Min, MinLength } from "class-validator";
 
 // export class CreatePoiDto {
 //     @IsInt()
 //     id: number
-    
+
 //     @IsString()
 //     name:string
 
@@ -23,11 +23,14 @@ import { IsInt, IsLatitude, IsLongitude, IsString } from "class-validator";
 
 export class CreateTownDto {
     @IsString()
-    name:string
+    @MinLength(2)
+    name: string
 
     @IsInt()
-    population:number
+    @IsPositive()
+    population: number
 
-    @IsInt()
+    @IsNumber()
+    @IsPositive()
     area: number
 }
