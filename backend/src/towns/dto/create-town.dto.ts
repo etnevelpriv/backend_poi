@@ -1,21 +1,33 @@
 import { IsInt, IsLatitude, IsLongitude, IsString } from "class-validator";
 
-export class CreateTownDto {
-    @IsInt()
-    id: number
+// export class CreatePoiDto {
+//     @IsInt()
+//     id: number
     
+//     @IsString()
+//     name:string
+
+//     @IsLongitude()
+//     longitude:number
+
+//     @IsLatitude()
+//     latitude: number
+
+//     @IsInt()
+//     typeId: number
+
+//     @IsInt()
+//     townId:number
+// }
+
+
+export class CreateTownDto {
     @IsString()
     name:string
 
-    @IsLongitude()
-    longitude:number
-
-    @IsLatitude()
-    latitude: number
+    @IsInt()
+    population:number
 
     @IsInt()
-    typeId: number
-
-    @IsInt()
-    townId:number
+    area: number
 }

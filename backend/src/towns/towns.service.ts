@@ -1,25 +1,36 @@
 import { Injectable } from '@nestjs/common';
 import { CreateTownDto } from './dto/create-town.dto.js';
 import { UpdateTownDto } from './dto/update-town.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class TownsService {
+  private readonly db: PrismaService
+  constructor(db:PrismaService) {
+    this.db = db;
+  }
   create(createTownDto: CreateTownDto) {
+    return this.db.town.create({
+      data:createTownDto
+    })
   }
 
   findAll() {
-    return `This action returns all towns`;
+    return this.db.town.findMany()
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} town`;
+    return this.db.town.findUniqueOrThrow({where:{id:id}});
   }
 
   update(id: number, updateTownDto: UpdateTownDto) {
-    return `This action updates a #${id} town`;
+    return this.db.town.update({
+      where:{id:id},
+      data:updateTownDto
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} town`;
+    return this.db.town.delete({where:{id:id}});
   }
 }
