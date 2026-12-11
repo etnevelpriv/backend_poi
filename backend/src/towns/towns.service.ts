@@ -5,7 +5,6 @@ import { UpdateTownDto } from './dto/update-town.dto.js';
 @Injectable()
 export class TownsService {
   create(createTownDto: CreateTownDto) {
-    return 'This action adds a new town';
   }
 
   findAll() {
